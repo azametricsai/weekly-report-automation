@@ -1,5 +1,7 @@
 # weekly-report-automation
 
+[![tests](https://github.com/azametricsai/weekly-report-automation/actions/workflows/tests.yml/badge.svg)](https://github.com/azametricsai/weekly-report-automation/actions/workflows/tests.yml)
+
 Every Monday morning someone exports last week's numbers, pastes them into a spreadsheet, makes the same
 charts as last week and emails a PDF around. This project does that job on its own: it reads the week's
 order and staff-hours data, works out the numbers a manager actually asks about, and builds the report.
