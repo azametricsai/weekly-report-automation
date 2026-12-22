@@ -1,0 +1,12 @@
+[project]
+name = "weekly-report-automation"
+version = "0.1.0"
+description = "A weekly business report that builds itself from the week's data"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
