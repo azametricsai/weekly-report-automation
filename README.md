@@ -11,7 +11,36 @@ Planned:
 - an HTML report and a PDF of it, with charts
 - a scheduled GitHub Action that builds it every Monday and publishes it, with past weeks kept
 
-Work in progress. The data is sample data for a made-up business (see below), never real figures.
+Work in progress: the numbers and the command line are done, the report itself is next. The data is sample data for a made-up business (see below), never real figures.
+
+## Try it
+
+```
+PYTHONPATH=src python -m weekly_report.sample data/sample --until 2026-12-20 --days 56
+PYTHONPATH=src python -m weekly_report data/sample out
+```
+
+It picks the latest week in the folder that has its Sunday (or use `--week 2026-12-07` for another one), prints a
+summary and writes `out/week_<monday>.json` with every number the report needs. On the sample data:
+
+```
+Week of 2026-12-14 to 2026-12-20
+
+Sales                   $30,577.45   last week  $29,824.15   +2.5%
+Orders                        2906   last week        2846   +2.1%
+Average ticket              $10.52   last week      $10.48   +0.4%
+Labour cost             $10,921.88   last week  $10,766.75   +1.4%
+Labour % of sales            35.7%   last week       36.1%   -0.4 pts
+Sales per labour hour       $55.04   last week      $54.52   +1.0%
+
+- Sales up 2.5% on last week, to $30,577.45.
+- Busiest day: Sunday ($6,547.45, 507 orders).
+```
+
+Labour % is compared in points, not percent of a percent. A day with no orders file is called out instead of
+being counted as a quiet day.
+
+Tests: `pip install -e ".[dev]"` then `pytest`.
 
 ## Sample data
 

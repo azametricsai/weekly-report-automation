@@ -5,3 +5,4 @@ __pycache__/
 *.egg-info/
 out/
 _site/
+data/sample/
