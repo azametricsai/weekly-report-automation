@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 
 from .data import latest_full_week, week_start
+from .html import render
 from .report import build, summary_text
 
 
@@ -31,8 +32,10 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"week_{monday.isoformat()}.json"
     path.write_text(json.dumps(report, indent=1))
+    page = out / f"week_{monday.isoformat()}.html"
+    page.write_text(render(report))
     print(summary_text(report))
-    print(f"\n-> {path}")
+    print(f"\n-> {path}\n-> {page}")
     return 0
 
 
