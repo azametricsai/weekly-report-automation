@@ -7,6 +7,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+pdf = ["playwright>=1.45"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

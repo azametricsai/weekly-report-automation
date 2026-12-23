@@ -13,7 +13,7 @@ Planned:
 - an HTML report and a PDF of it, with charts
 - a scheduled GitHub Action that builds it every Monday and publishes it, with past weeks kept
 
-Work in progress: the numbers, the command line and the HTML report are done; the PDF and the Monday schedule are next. The data is sample data for a made-up business (see below), never real figures.
+Work in progress: the numbers, the command line, the HTML report and its PDF are done; the Monday schedule is next. The data is sample data for a made-up business (see below), never real figures.
 
 ## Try it
 
@@ -25,7 +25,12 @@ PYTHONPATH=src python -m weekly_report data/sample out
 It picks the latest week in the folder that has its Sunday (or use `--week 2026-12-07` for another one), prints a
 summary and writes `out/week_<monday>.json` with every number the report needs, plus `out/week_<monday>.html`: the
 report itself, one file with its charts inside (light and dark, works on a phone, hover a bar for the numbers, each
-chart can be shown as a table). On the sample data:
+chart can be shown as a table).
+
+Add `--pdf` for `out/week_<monday>.pdf` as well: the same page printed by Chromium, Letter size, light colours,
+page numbers in the footer. It needs Playwright: `pip install -e ".[pdf]"` and `python -m playwright install chromium`.
+
+On the sample data:
 
 ```
 Week of 2026-12-14 to 2026-12-20

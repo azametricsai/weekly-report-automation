@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("data", help="folder with orders_*.csv and shifts_*.csv")
     ap.add_argument("out", help="folder to write the report to")
     ap.add_argument("--week", type=date.fromisoformat, help="any day in the week (default: latest full week)")
+    ap.add_argument("--pdf", action="store_true", help="also print the report to week_<monday>.pdf (needs Playwright)")
     args = ap.parse_args(argv)
 
     try:
@@ -36,6 +37,10 @@ def main(argv: list[str] | None = None) -> int:
     page.write_text(render(report))
     print(summary_text(report))
     print(f"\n-> {path}\n-> {page}")
+    if args.pdf:
+        from .pdf import to_pdf
+
+        print(f"-> {to_pdf(page, out / f'week_{monday.isoformat()}.pdf')}")
     return 0
 
 

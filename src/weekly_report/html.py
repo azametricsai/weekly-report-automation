@@ -228,7 +228,7 @@ PAGE = """<!doctype html>
   </section>
   <section class="card">
     <div class="chead"><h2>Sales by day</h2><div class="legend"><span><i class="k s-now"></i>This week</span><span><i class="k s-before"></i>Last week</span></div></div>
-    <p class="sub">Each day next to the same weekday last week. Hover or tap a day for the numbers.</p>
+    <p class="sub">Each day next to the same weekday last week.<span class="screen"> Hover or tap a day for the numbers.</span></p>
     {day_chart}{day_table}
   </section>
   <div class="two">
@@ -333,8 +333,10 @@ font-size:12.5px;box-shadow:0 0 0 1px var(--ring),0 6px 18px rgba(0,0,0,.18);max
 @media (max-width:760px){.two{grid-template-columns:1fr}}
 @media (max-width:560px){.top{padding-top:18px}h1{font-size:22px}.tiles{grid-template-columns:1fr 1fr;gap:10px}
 .tvalue{font-size:20px}.card{padding:14px}.hrow{grid-template-columns:88px 1fr auto;font-size:13px}.theme span{display:none}}
-@media print{.wide{display:block!important}.narrow{display:none!important}:root{color-scheme:light}.theme,.skip,.tip,.as-table{display:none!important}body{background:#fff}
-.card,.tile{box-shadow:0 0 0 1px #ddd;break-inside:avoid}}
+@media print{:root,:root[data-theme=dark]{color-scheme:light;--page:#fff;--card:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e7e7e7;
+--base:#c2c2c2;--now:#257de0;--before:#c9ced6;--good:#006c10;--bad:#c22f30;--tag:#eef3fb;--tagink:#1b4f8f}
+.wide{display:block!important}.screen{display:none}.narrow{display:none!important}:root{color-scheme:light}.theme,.skip,.tip,.as-table{display:none!important}body{background:#fff}
+.card,.tile{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.two{break-inside:avoid}.top{padding-top:0}}
 """
 
 JS = """
