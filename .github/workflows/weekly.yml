@@ -1,0 +1,47 @@
+name: weekly report
+
+# Monday morning: write the sample exports up to last Sunday, build that week's report and PDF
+# plus the index of past weeks, and publish it to GitHub Pages. Also runs on push to main.
+on:
+  schedule:
+    - cron: "15 12 * * 1"   # 7:15 AM Toronto (EST)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[pdf]"
+      - run: python -m playwright install --with-deps chromium
+      - name: Build the reports
+        env:
+          TZ: America/Toronto
+        run: |
+          sunday=$(date -d "$( [ "$(date +%u)" = 7 ] && echo today || echo 'last sunday')" +%F)
+          python -m weekly_report.sample data/sample --until "$sunday" --days 70
+          python -m weekly_report.site data/sample _site --weeks 8 --pdf
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

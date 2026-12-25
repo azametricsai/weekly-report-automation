@@ -6,14 +6,14 @@ Every Monday morning someone exports last week's numbers, pastes them into a spr
 charts as last week and emails a PDF around. This project does that job on its own: it reads the week's
 order and staff-hours data, works out the numbers a manager actually asks about, and builds the report.
 
-Planned:
+What it does:
 
 - the week's sales, orders, average ticket and labour cost, each next to last week's
 - by location, by day and by product, with short notes on what moved
 - an HTML report and a PDF of it, with charts
 - a scheduled GitHub Action that builds it every Monday and publishes it, with past weeks kept
 
-Work in progress: the numbers, the command line, the HTML report and its PDF are done; the Monday schedule is next. The data is sample data for a made-up business (see below), never real figures.
+Live reports: **https://azametricsai.github.io/weekly-report-automation/** (rebuilt every Monday). The data is sample data for a made-up business (see below), never real figures.
 
 ## Try it
 
@@ -62,6 +62,11 @@ Builds the report (HTML, JSON and, with `--pdf`, the PDF) for each of the last 8
 sales, change on the week before, orders, average ticket and labour %, each linking to its report and PDF.
 Every week page has a link back to the index. A week is only listed when the week before it is in the folder
 too, so each one has something to compare with; the current week appears once its Sunday file is in.
+
+**Every Monday** the `weekly report` workflow does this on its own at 7:15 AM Toronto time: it writes the sample
+exports up to the Sunday just gone, builds the last 8 weeks with their PDFs and publishes the site to GitHub Pages
+(it also runs on every push, and can be started by hand from the Actions tab). With a real business the first step
+would copy that week's exports instead of making sample ones.
 
 ## Sample data
 
