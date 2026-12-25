@@ -128,7 +128,7 @@ def _table(head: list[str], rows: list[list[str]]) -> str:
     return f'<details class="as-table"><summary>Show as a table</summary><div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div></details>'
 
 
-def render(report: dict, business: str = "Cedar Lane Coffee", sample: bool = True) -> str:
+def render(report: dict, business: str = "Cedar Lane Coffee", sample: bool = True, back: str | None = None) -> str:
     now, before, h = report["now"], report["before"], report["headline"]
     start, end = date.fromisoformat(report["week"]["start"]), date.fromisoformat(report["week"]["end"])
     title = f"Week of {start:%b %-d} – {end:%b %-d, %Y}"
@@ -179,9 +179,10 @@ def render(report: dict, business: str = "Cedar Lane Coffee", sample: bool = Tru
     top_rows = "".join(f'<tr><td>{i}</td><td>{escape(t["item"])}</td><td class="num">{t["qty"]:,}</td>'
                        f'<td class="num">{money(t["sales"], True)}</td></tr>' for i, t in enumerate(now["top_items"], 1))
     tag = '<span class="tag">Sample business · made-up data</span>' if sample else ""
+    nav = f'<a class="back" href="{escape(back)}">← All weeks</a>' if back else ""
 
     return PAGE.format(
-        title=escape(f"{business} · {title}"), business=escape(business), heading=escape(title), tag=tag,
+        title=escape(f"{business} · {title}"), business=escape(business), heading=escape(title), tag=tag, nav=nav,
         tiles=tiles, notes=notes, missing=missing,
         day_chart=day_chart, day_table=_table(["Day", "Sales", "Orders", "Same day last week"], day_rows),
         loc_chart=loc_chart, loc_table=_table(["Location", "Sales", "Orders", "Labour % of sales", "Last week"], loc_rows),
@@ -213,6 +214,7 @@ PAGE = """<!doctype html>
 <a class="skip" href="#main">Skip to the report</a>
 <header class="top">
   <div>
+    {nav}
     <p class="eyebrow">{business} · Weekly report</p>
     <h1>{heading}</h1>
     {tag}
@@ -284,6 +286,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-a
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:5}
 .top,main,footer{max-width:1120px;margin:0 auto;padding:0 20px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:28px;padding-bottom:18px}
+.back{display:inline-block;font-size:13px;color:var(--now);text-decoration:none;margin-bottom:8px}.back:hover{text-decoration:underline}
 .eyebrow{margin:0;color:var(--ink2);font-size:13px;font-weight:600;letter-spacing:.02em}
 h1{margin:4px 0 8px;font-size:28px;line-height:1.2}
 h2{margin:0;font-size:16px}
@@ -335,7 +338,7 @@ font-size:12.5px;box-shadow:0 0 0 1px var(--ring),0 6px 18px rgba(0,0,0,.18);max
 .tvalue{font-size:20px}.card{padding:14px}.hrow{grid-template-columns:88px 1fr auto;font-size:13px}.theme span{display:none}}
 @media print{:root,:root[data-theme=dark]{color-scheme:light;--page:#fff;--card:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e7e7e7;
 --base:#c2c2c2;--now:#257de0;--before:#c9ced6;--good:#006c10;--bad:#c22f30;--tag:#eef3fb;--tagink:#1b4f8f}
-.wide{display:block!important}.screen{display:none}.narrow{display:none!important}:root{color-scheme:light}.theme,.skip,.tip,.as-table{display:none!important}body{background:#fff}
+.wide{display:block!important}.screen{display:none}.narrow{display:none!important}:root{color-scheme:light}.theme,.skip,.tip,.as-table,.back{display:none!important}body{background:#fff}
 .card,.tile{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.two{break-inside:avoid}.top{padding-top:0}}
 """
 

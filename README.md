@@ -51,6 +51,18 @@ being counted as a quiet day.
 
 Tests: `pip install -e ".[dev]"` then `pytest`.
 
+## All weeks on one site
+
+```
+PYTHONPATH=src python -m weekly_report.site data/sample _site --weeks 8 --pdf
+```
+
+Builds the report (HTML, JSON and, with `--pdf`, the PDF) for each of the last 8 full weeks, plus an
+`index.html`: the latest week's headline numbers and notes, sales by week, and a table of every week with
+sales, change on the week before, orders, average ticket and labour %, each linking to its report and PDF.
+Every week page has a link back to the index. A week is only listed when the week before it is in the folder
+too, so each one has something to compare with; the current week appears once its Sunday file is in.
+
 ## Sample data
 
 `weekly_report.sample` writes the exports for **Cedar Lane Coffee**, a made-up two-cafe business (Port Credit
