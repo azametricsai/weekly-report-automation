@@ -46,7 +46,8 @@ def test_labour_going_up_is_shown_as_bad(sample):
 
 def test_single_file_with_no_outside_links(sample):
     page = render(build(sample, date(2026, 12, 14)))
-    assert not re.search(r"<(script|link)[^>]+(src|href)=", page)
+    # the tab icon is a data: URI, still inside the file
+    assert not re.search(r"<(script|link)[^>]+(src|href)=\"(?!data:)", page)
 
 
 def test_missing_day_is_called_out(sample, tmp_path):

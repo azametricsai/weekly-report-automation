@@ -14,7 +14,7 @@ from html import escape
 from pathlib import Path
 
 from .data import latest_full_week
-from .html import CSS, JS, TILES, _delta, bar_chart, fmt, money
+from .html import CSS, ICON, JS, TILES, _delta, bar_chart, fmt, money
 from .report import build
 
 
@@ -94,7 +94,7 @@ def index_page(reports: list[dict], business: str, pdf: bool) -> str:
     return INDEX.format(
         business=escape(business), css=CSS + EXTRA_CSS, js=JS, tiles=tiles, chart=chart, rows="".join(rows),
         latest=escape(_range(latest)), latest_href=f"week_{start}.html", pdf_link=pdf_link, notes=notes,
-        count=len(reports),
+        count=len(reports), icon=ICON,
     )
 
 
@@ -115,6 +115,10 @@ INDEX = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{business} · Weekly reports (sample)</title>
 <meta name="description" content="Weekly sales and labour reports for {business}, a made-up two-cafe business, built automatically every Monday.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{business} · Weekly reports (sample)">
+<meta property="og:description" content="Sales, orders and labour for every week, rebuilt each Monday morning from the week's exports.">
+<link rel="icon" href="{icon}">
 <script>try{{var t=localStorage.getItem("wr-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{css}</style>
 </head>

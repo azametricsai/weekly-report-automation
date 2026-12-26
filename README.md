@@ -15,6 +15,10 @@ What it does:
 
 Live reports: **https://azametricsai.github.io/weekly-report-automation/** (rebuilt every Monday). The data is sample data for a made-up business (see below), never real figures.
 
+![The index of past weeks: latest week's numbers, sales by week, and a table of every week](docs/screenshot-index.png)
+
+![One week's report in the dark theme: headline numbers against last week, what moved, sales by day](docs/screenshot-week.png)
+
 ## Try it
 
 ```

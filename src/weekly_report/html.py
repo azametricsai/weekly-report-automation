@@ -189,7 +189,7 @@ def render(report: dict, business: str = "Cedar Lane Coffee", sample: bool = Tru
         hour_chart=hour_chart, hour_table=_table(["Hour", "Orders"], [[g["tip"], str(g["values"]["now"])] for g in hour_groups]),
         cat_bars=cat_bars, chan_bars=chan_bars, top_rows=top_rows,
         hours=f'{now["labour_hours"]:,.1f}', week_start=start.isoformat(),
-        css=CSS, js=JS,
+        css=CSS, js=JS, icon=ICON,
     )
 
 
@@ -200,6 +200,12 @@ def _vs(a: float | None, b: float | None) -> str:
     return f"{c:+.0%} vs last week"
 
 
+# Tab icon, inline so a report stays one file: last week's bar next to this week's.
+ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+        "%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E"
+        "%3Crect x='8' y='13' width='6' height='12' rx='1.5' fill='%23fff' opacity='.55'/%3E"
+        "%3Crect x='18' y='7' width='6' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E")
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -207,6 +213,10 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="Weekly sales and labour report for {business}: this week against last week, by day, location, hour and product.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="This week against last week: sales, orders, labour, by day, location, hour and product.">
+<link rel="icon" href="{icon}">
 <script>try{{var t=localStorage.getItem("wr-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{css}</style>
 </head>
